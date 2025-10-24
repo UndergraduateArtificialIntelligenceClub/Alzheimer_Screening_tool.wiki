@@ -14,10 +14,12 @@
 ## Architecture
 
 ### Frontend
-
+- JS is the standard choice (using a framework like React/Vue/etc.) These frameworks are the most flexible and powerful. Cons: how many people on the team know JS?
+- [Streamlit](https://streamlit.io/) looks pretty cool, there's even a [audio recording API](https://docs.streamlit.io/develop/api-reference/widgets/st.audio_input). Our application is very simple and this lets us get going very quickly. Considering that everything else is in Python too I think this is a very interesting option.
+- [Gradio](https://www.gradio.app/) is another choice, has integration with ML frameworks. Also seems to work with voice.
 
 ### Backend
-- **Reverse Proxy**: Caddy can handle TLS automatically. It will listen on ports 80 and 443 (encrypted), and then re-direct the traffic to Python server (usually listening on 8080).
+- **Reverse Proxy**: Caddy can handle TLS automatically. It will listen on ports 80 and 443 (encrypted), and then re-direct the traffic to Python server (usually listening on 8080). (May not be needed if using Streamlit/Gradio)
 - For Python:
   - **REST Server**: Flask is popular and very simple. FastAPI is the new kid on the block (async!) but [this comment](https://news.ycombinator.com/item?id=43446309) speaks the truth. I recommend flask.
   - **Speech Recognition**: Idk, maybe [this](https://thepythoncode.com/article/using-speech-recognition-to-convert-speech-to-text-python)
