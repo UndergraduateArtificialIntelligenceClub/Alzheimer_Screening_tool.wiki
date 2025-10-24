@@ -41,6 +41,7 @@ flowchart LR
 ```
 
 ## Deployment:
-- The regular way is to rent a VPS server (e.g. [Hetzner](https://www.hetzner.com/cloud/) is dirt cheap), and then install Linux. Maybe there are fancier cloud ways?? Free credits? Stuff we can get from the U of A for students? 
+- The regular way is to rent a VPS server (e.g. [Hetzner](https://www.hetzner.com/cloud/) is dirt cheap), and then install Linux. Maybe there are fancier cloud ways?? Free credits? Stuff we can get from the U of A for students?
+- [Hugging Face Spaces](https://huggingface.co/docs/hub/spaces) does it all for freeeeee.
 - systemd services are trivial to setup, scp the python files over and then restart.
 - Can add Docker if people want to learn it.
