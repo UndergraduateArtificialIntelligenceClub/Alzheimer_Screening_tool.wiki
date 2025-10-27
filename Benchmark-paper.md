@@ -17,14 +17,10 @@
 > * Output for classification model: 1 for AD, 0 otherwise
 > * Output for regression model: MMSE score
 
-For BERT:
-* Tokenized sentences = input, [CLS] summary for each sentence is passed to the last layer
-* Classification model uses a sigmoid activation function to turn [CLS] into a probability (0-1) where 0.5 is the threshold between Alzheimer's and Non-Alzheimer's classes
-* Regression model uses a rectified linear unit (ReLU) activation function on the [CLS]
-
-
-for GPT-2:
+* Tokenized sentences = input
+* For BERT, [CLS] token's final hidden state for each sentence is passed to the last layer as a summary of the sentence. For GPT-2, use the last token's hidden state as the summary that is passed to the last layer. All other aspects are the same.
+* Classification model uses a sigmoid activation function to turn the summary ([CLS] summary or last token's hidden state) into a probability (0-1) where 0.5 is the threshold between Alzheimer's and Non-Alzheimer's classes
+* Regression model uses a rectified linear unit (ReLU) activation function on the summary
+* For each sentence in the transcript, the model gets a probability (classification) and score (regression), so after going through all the sentences, it averages the probabilities and averages the score to get a final probability and MMSE score.
 
 ## Final result
-
-can you explain this paragraph? "For both the classification and regression schemes, sentences from each participant’s transcript are tokenized and used as input. The output is either 1 for AD and 0 otherwise in the classification task, or the MMSE score for the regression task. The final hidden state corresponding to the first special token ([CLS]) in the transcript, which summarizes the information across all tokens using the self-attention mechanism in BERT, is used as the aggregate representation and passed to the last layer. For the classification task, the last layer is accompanied by a sigmoid activation function, while for the regression task, the output is coupled with a rectified linear unit (ReLU) activation function. The aggregation of all sentences is computed as the average of the output values. A threshold of 0.5 is used as the boundary for the AD or Non-AD class in the classification task, while the arithmetic average is used for the regression task."
