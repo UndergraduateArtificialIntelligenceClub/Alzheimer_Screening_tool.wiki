@@ -10,7 +10,7 @@
 > * [Bio-Clinical BERT](https://huggingface.co/emilyalsentzer/Bio_ClinicalBERT) (no further refinements in network architecture, only fine-tuning for AD detection)
 > * [DistilBERT](https://huggingface.co/docs/transformers/en/model_doc/distilbert) (no further refinements in network architecture, only fine-tuning for AD detection)
 > * [BioMed-RoBERTa-based](https://huggingface.co/allenai/biomed_roberta_base) (no further refinements in network architecture, only fine-tuning for AD detection)
-* GPT-2 small (the paper says it has 117M parameters, but the smallest GPT-2 version I was able to find on HuggingFace was [this one](https://huggingface.co/openai-community/gpt2))
+* GPT-2 small (the paper says it has 117M parameters, but the smallest GPT-2 version I was able to find on HuggingFace was [this one](https://huggingface.co/openai-community/gpt2) with 124M parameters)
 
 ## Method of training
 
