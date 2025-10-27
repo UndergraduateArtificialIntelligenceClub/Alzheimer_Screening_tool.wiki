@@ -13,7 +13,7 @@
 * GPT-2 small (the paper says it has 117M parameters, but the smallest GPT-2 version I was able to find on HuggingFace was [this one](https://huggingface.co/openai-community/gpt2) with 124M parameters)
 
 ## Method of training
-* Used the ADReSS dataset to create a classification model (yes/no Alzheimer's) and a regression model (estimates Mini-Mental Status Examination, MMSE, scores using leave-one-subject-out, LOSO, cross validation and the unseen data of the ADReSS dataset)
+* Create a classification model (yes/no Alzheimer's) and a regression model (estimates Mini-Mental Status Examination, MMSE, scores) using leave-one-subject-out, LOSO, cross validation and the unseen data of the ADReSS dataset
 > * Output for classification model: 1 for AD, 0 otherwise
 > * Output for regression model: MMSE score
 
