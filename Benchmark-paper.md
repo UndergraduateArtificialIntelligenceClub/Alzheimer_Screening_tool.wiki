@@ -1,6 +1,7 @@
 [the paper](https://www.sciencedirect.com/science/article/pii/S2949719123000432?ref=pdf_download&fr=RR-2&rr=993ae38e3e0c605e)
 
 ## Models they were training (more details in _2.2. Transfer learning and fine-tuning_)
+* non-contextual word2vec-based models
 * 4 BERT models
 > * [uncased base BERT](https://huggingface.co/google-bert/bert-base-uncased)
 > > * used in 3 different network architectures:
@@ -24,4 +25,9 @@
 * For each sentence in the transcript, the model gets a probability (classification) and score (regression), so after going through all the sentences, it averages the probabilities and averages the score to get a final probability and MMSE score.
 
 ## Final result
-LOSO performance: Bio-Clinical BERT and DIstilBERT have similar accuracy and harmonic score, but since sensitivity is important in Alzheimer's detection, they decided that Bio-Clinical BERT was the best performer overall. This was validated when Bio-Clinical BERT had better classification performance on unseen test data.
+**LOSO performance in classification task:**
+* Among the pre-trained models, Bio-Clinical BERT and DistilBERT have similar accuracy and harmonic score, but since sensitivity is important in Alzheimer's detection, they decided that Bio-Clinical BERT was the best performer overall.
+> * This was validated when Bio-Clinical BERT had better classification performance on unseen test data.
+
+**Regression:** 
+* DistilBERT performed best among all pre-trained models, but the overall performance of the fine-tuned models were not that great, so they didn't evaluate its performance on the test set.
