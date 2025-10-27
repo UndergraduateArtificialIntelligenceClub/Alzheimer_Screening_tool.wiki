@@ -13,7 +13,7 @@
 * GPT-2 small (the paper says it has 117M parameters, but the smallest GPT-2 version I was able to find on HuggingFace was [this one](https://huggingface.co/openai-community/gpt2) with 124M parameters)
 
 ## Method of training
-* Used the ADReSS dataset to create a classification model (yes/no Alzheimer's) and a regression model (estimates Mini-Mental Status Examination, MMSE, scores using leave-one-subject-out cross validation and the unseen data of the ADReSS dataset)
+* Used the ADReSS dataset to create a classification model (yes/no Alzheimer's) and a regression model (estimates Mini-Mental Status Examination, MMSE, scores using leave-one-subject-out, LOSO, cross validation and the unseen data of the ADReSS dataset)
 > * Output for classification model: 1 for AD, 0 otherwise
 > * Output for regression model: MMSE score
 
@@ -24,3 +24,4 @@
 * For each sentence in the transcript, the model gets a probability (classification) and score (regression), so after going through all the sentences, it averages the probabilities and averages the score to get a final probability and MMSE score.
 
 ## Final result
+LOSO performance: Bio-Clinical BERT and DIstilBERT have similar accuracy and harmonic score, but since sensitivity is important in Alzheimer's detection, they decided that Bio-Clinical BERT was the best performer overall. This was validated when Bio-Clinical BERT had better classification performance on unseen test data.
