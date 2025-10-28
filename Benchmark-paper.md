@@ -9,7 +9,10 @@
 * Compared the performance of all these models to non-contextual word2vec-based models, but since our project is using BERT, the rest of the presentation will focus on that.
 
 ## Method of training
-* Create a classification model (yes/no Alzheimer's) and a regression model (estimates Mini-Mental Status Examination, MMSE, scores) using leave-one-subject-out, LOSO, cross validation and the unseen data of the ADReSS dataset
+* Created a classification model to detect the presence of Alzheimer's and a regression model to estimate scores on Mini-Mental Status Examinations or MMSEs
+* 
+
+using leave-one-subject-out, LOSO, cross validation and the unseen data of the ADReSS dataset
 > * Output for classification model: 1 for AD, 0 otherwise
 > * Output for regression model: MMSE score
 
